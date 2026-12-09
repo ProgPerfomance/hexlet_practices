@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Порядок событий загрузки</title>
+  <script>
+    const loadOrder = [];
+
+    function logOrder(message) {
+      console.log(message);
+      loadOrder.push(message);
+
+      const output = document.getElementById("load-order");
+      if (output) output.textContent = loadOrder.join("\n");
+    }
+
+    logOrder("Встроенный скрипт в head");
+    document.addEventListener("DOMContentLoaded", () => logOrder("DOMContentLoaded"));
+    window.addEventListener("load", () => logOrder("window.load"));
+  </script>
+  <script src="order.js" defer></script>
+  <script src="order2.js" defer></script>
+</head>
+<body>
+  <h1>Порядок событий загрузки</h1>
+  <pre id="load-order"></pre>
+  <script>
+    logOrder("Встроенный скрипт в body");
+  </script>
+</body>
+</html>
