@@ -1,4 +1,4 @@
-// 1.1. Паспорт страницы
+// 1.1
 {
   console.log("Адрес", location.href);
   console.log("Файл", location.pathname.split("/").pop());
@@ -20,7 +20,7 @@
   }, 1000);
 }
 
-// 1.2. Карта страницы
+// 1.2
 {
   for (const selector of ["nav", "#my-list", "#my", "main"]) {
     const node = document.querySelector(selector);
@@ -45,7 +45,7 @@ function countNodes(node) {
   return counts;
 }
 
-// 1.3. Навигация по таблице
+// 1.3
 {
   const table = document.getElementById("books");
   const tbody = table.tBodies[0];
@@ -71,7 +71,7 @@ function countNodes(node) {
   console.log(`${oldest.cells[0].textContent} (${oldest.cells[2].textContent})`);
 }
 
-// 1.4. Поиск селекторами
+// 1.4
 {
   console.log(1, Array.from(document.querySelectorAll("tr.book .title"), cell => cell.textContent));
   console.log(2, document.querySelectorAll('tr.book[data-available="true"]').length);
@@ -99,9 +99,7 @@ function titlesByGenre(genre) {
     .map(row => row.querySelector(".title").textContent);
 }
 
-// 1.5. Очистка таблицы
-// Выполните clearBookRows() в консоли. После обновления страницы вставьте этот блок
-// и проверьте второй способ вызовом clearBookBody().
+// 1.5
 function clearBookRows() {
   document.querySelectorAll("#books tbody tr.book").forEach(row => row.remove());
   console.log(document.getElementsByClassName("book").length);

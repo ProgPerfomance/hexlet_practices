@@ -1,4 +1,3 @@
-// 1.6. Разведчик
 function getBookRows() {
   return [...document.querySelectorAll("#books tr.book")];
 }
